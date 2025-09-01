@@ -1,0 +1,62 @@
+import math
+
+operation = input("What operation do you want to do?: ").lower()
+if operation not in ['add', 'subtraction', 'divide', 'multiply']:
+    print("Invalid operation")
+    
+
+try:
+    amount_of_nums = int(input("How many numbers are you going to use?: "))    
+except ValueError:
+    print('Please enter a valid number.') 
+
+
+nums = []
+
+
+def add(numbers):
+    return sum(numbers)
+
+def sub(numbers):
+    results = numbers[0]
+    for i in numbers[1::]:
+            results = results - i
+    return results
+
+def multiply(numbers):
+    results = numbers[0]
+    for i in numbers[1:]:
+            results = results * i
+    return results
+
+
+
+def divide(numbers):
+    results = numbers[0]
+    try:     
+        for i in numbers[1:]:
+            results = results/i
+        return results
+    except ZeroDivisionError:
+        print("Cannot divide by zero")
+
+    
+
+for i in range(amount_of_nums):  
+    if operation == 'add':
+        given_nums = int(input(""))
+        nums.append(given_nums)
+    else:
+        given_nums = int(input(""))
+        nums.append(given_nums)
+            
+            
+            
+if operation == 'add':
+    print(add(nums))
+elif operation == 'subtraction':
+    print(sub(nums))
+elif operation == 'multiply':
+    print(multiply(nums))
+else:
+    print(divide(nums))
